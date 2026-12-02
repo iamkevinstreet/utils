@@ -6,6 +6,8 @@ commit of their own: pin v0.3.0 or later.
 
 ## v0.8.1, Dec 2, 2026
 
+Pin: `e2ee44b8623b73058d999a59641db73f14589a9c`
+
 The project template moves to Snowflake's rewritten connector, now that both projects run on it,
 and the toolkit's own lock mends two advisories.
 
