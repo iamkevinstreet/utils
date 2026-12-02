@@ -8,6 +8,10 @@ commit of their own: pin v0.3.0 or later.
 
 - **Project template:** a new project's industry is one of the seven the site offers: Legal,
   Healthcare, Manufacturing, Retail, Tech, Consulting or Any business.
+- **The toolkit's own lock:** `requirements-dev.txt` moves OpenTelemetry's packages to 1.45.2 and
+  `semver`, which dlt brings, to 3.1.3. Those are the releases that mend CVE-2026-126360 and
+  CVE-2026-140095, which the dependency audit reported against the versions locked before. No
+  package's code or version range changes, so a project's own pins are as they were.
 
 ## v0.8.0, Nov 10, 2026
 
