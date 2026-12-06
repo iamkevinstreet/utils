@@ -13,6 +13,8 @@ and date. The dates in each file's header are from that history. A commit that a
 names belongs to that history and is not in this repository, and a pin named there cannot be
 installed from here: pin the snapshot's own commit, named below.
 
+Pin: `09047eb2fbe69745b66d4c87968a8f67a2a60fa9`
+
 ## v0.8.5, Dec 6, 2026
 
 Pin: `2377aec758c7995a8affabbd64575d6265d4dba8`
