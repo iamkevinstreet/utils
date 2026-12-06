@@ -1,0 +1,47 @@
+########################################################################
+#                                                                      #
+#                           hours/action.yml                           #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-12-06
+# Last modified on:  2026-12-06
+#
+# Stops a job that would run inside the restricted hours: weekdays from
+# 7:00 AM until 5:00 PM in America/Chicago. A job puts this step first
+# and gives the minutes it may take, its own timeout. The step fails
+# unless the window is closed and stays closed for those minutes and
+# the reserve after them, so a job that starts can end, and be checked
+# or undone, before the window opens. It runs the toolkit's hours script
+# as it is in this repository, on Python's standard library alone.
+
+name: hours
+description: Fail unless a job can end outside weekdays 7:00 AM to 5:00 PM, America/Chicago.
+
+inputs:
+  minutes:
+    description: The most minutes the job may take; its timeout-minutes.
+    required: true
+  reserve:
+    description: Minutes kept free after the job, to check or undo it.
+    required: false
+    default: "15"
+
+runs:
+  using: composite
+  steps:
+    - name: Check the clock in Chicago
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        MINUTES: ${{ inputs.minutes }}
+        RESERVE: ${{ inputs.reserve }}
+      run: |
+        set -uo pipefail
+        script="${GITHUB_ACTION_PATH}/../standards/kds/standards/hours.py"
+        if message=$(python3 "$script" --minutes "$MINUTES" --reserve "$RESERVE"); then
+          echo "::notice title=Permitted hours::${message}"
+        else
+          echo "::error title=Permitted hours::${message}"
+          exit 1
+        fi

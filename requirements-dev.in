@@ -1,0 +1,30 @@
+########################################################################
+#                         requirements-dev.in                          #
+########################################################################
+#  Author:            Kevin Street                                     #
+#  Created on:        2026-10-29                                       #
+#  Last modified on:  2026-11-05                                       #
+#  Purpose:           Every direct dependency of the packages and the  #
+#                     dev tools; compiled to a hashed lockfile.        #
+########################################################################
+# Compile with: uv pip compile requirements-dev.in --generate-hashes
+#   --python-version 3.12 -o requirements-dev.txt
+pydantic>=2.8
+pydantic-settings>=2.4
+anthropic>=2.4.0
+openai>=1.50
+httpx>=0.27
+opentelemetry-api>=1.45
+opentelemetry-sdk>=1.45
+opentelemetry-exporter-otlp-proto-http>=1.45
+reportlab>=4.2
+pypdf>=5.0
+pytest>=8.3
+ruff>=0.17
+mypy>=1.13
+types-reportlab
+pip-audit>=2.7
+# kds-pipelines: dlt, and DuckDB for its load test
+dlt[duckdb]>=1.32,<2
+# The project template's render test
+copier>=9.4

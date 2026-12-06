@@ -1,0 +1,39 @@
+########################################################################
+#                                                                      #
+#                        .github/dependabot.yml                        #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-10-29
+# Last modified on:  2026-12-06
+#
+# Weekly pull requests that update the pinned Actions and the locked
+# Python dependencies, each kind's updates grouped into one pull request,
+# which the dependency-updates workflow lands once CI passes.
+#
+# Each runs on Saturday at 6:00 AM in Chicago, outside the restricted
+# hours (weekdays 7:00 AM to 5:00 PM), so the checks its pull requests
+# start run then too.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "06:00"
+      timezone: America/Chicago
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "06:00"
+      timezone: America/Chicago
+    groups:
+      python:
+        patterns: ["*"]

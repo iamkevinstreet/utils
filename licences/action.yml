@@ -1,0 +1,66 @@
+########################################################################
+#                                                                      #
+#                         licences/action.yml                          #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-12-06
+# Last modified on:  2026-12-06
+#
+# Lists the licence of every dependency, direct and transitive, and
+# fails when one is outside the allowed list and no person has reviewed
+# it. Python's are read from the packages installed for the command
+# given as python; npm's from each package-lock.json given. It runs the
+# toolkit's licences script as it is in this repository, on Python's
+# standard library alone. A pass means nothing new needs a look; it is
+# not a finding about who owns what.
+
+name: licences
+description: List every dependency's licence and fail on one no person has reviewed.
+
+inputs:
+  python:
+    description: The command that runs the project's Python; "none" to read no Python packages.
+    required: false
+    default: python3
+  npm-lock:
+    description: The package-lock.json files to read, separated by spaces.
+    required: false
+    default: ""
+  reviewed:
+    description: The TOML file of reviewed and waiting packages.
+    required: false
+    default: config/licences.toml
+
+runs:
+  using: composite
+  steps:
+    - name: List the licences
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        PYTHON: ${{ inputs.python }}
+        LOCKS: ${{ inputs.npm-lock }}
+        REVIEWED: ${{ inputs.reviewed }}
+      run: |
+        set -uo pipefail
+        script="${GITHUB_ACTION_PATH}/../standards/kds/standards/licences.py"
+        options=(--reviewed "$REVIEWED")
+        for lock in $LOCKS; do options+=(--npm-lock "$lock"); done
+        read -r -a python <<<"$PYTHON"
+        if [ "$PYTHON" = "none" ]; then
+          python=(python3)
+          options+=(--no-python)
+        fi
+        status=0
+        report=$("${python[@]}" "$script" "${options[@]}") || status=$?
+        echo "$report"
+        while IFS= read -r line; do
+          case "$line" in
+            "waiting for review:"*) level=warning ;;
+            "needs review:"*) level=error ;;
+            *) continue ;;
+          esac
+          echo "::${level} title=Licence ${line%%:*}::${line#*: }"
+        done <<<"$report"
+        exit "$status"

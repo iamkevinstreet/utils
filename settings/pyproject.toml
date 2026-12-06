@@ -1,0 +1,38 @@
+########################################################################
+#                                                                      #
+#                       settings/pyproject.toml                        #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-10-14
+# Last modified on:  2026-12-06
+#
+# Packages kds-settings: typed settings from config/config.toml and
+# config/.env.
+
+[project]
+name = "kds-settings"
+version = "0.8.5"
+description = "Typed, read-only settings: values from config/config.toml, secrets from config/.env, masked in logs."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Kevin Street", email = "info@kevindstreet.com" }]
+dependencies = [
+  "kds-args>=0.8,<0.9",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.17"]
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["kds.settings"]
+
+[tool.setuptools.package-data]
+"kds.settings" = ["py.typed"]

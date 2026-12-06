@@ -1,0 +1,33 @@
+########################################################################
+#                                                                      #
+#                            dco/action.yml                            #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-12-06
+# Last modified on:  2026-12-06
+#
+# Checks that every commit in a range is signed off under the Developer
+# Certificate of Origin: its message ends with a Signed-off-by line that
+# names its author or its committer. The job that uses it checks out the
+# whole history first. It runs the toolkit's dco script as it is in this
+# repository, on Python's standard library alone. It sees that the line
+# is there; it cannot tell whether what the line certifies is true.
+
+name: dco
+description: Fail unless every commit in a range carries its author's or committer's sign-off.
+
+inputs:
+  range:
+    description: The commits to check, as BASE..HEAD.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Check each commit's sign-off
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        SPAN: ${{ inputs.range }}
+      run: python3 "${GITHUB_ACTION_PATH}/../standards/kds/standards/dco.py" --range "$SPAN"

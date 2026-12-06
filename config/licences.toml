@@ -1,0 +1,22 @@
+########################################################################
+#                                                                      #
+#                         config/licences.toml                         #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-12-06
+# Last modified on:  2026-12-06
+#
+# Dependencies whose declared licence is outside the list the licences
+# check allows without a look. [reviewed] holds the ones a person has
+# decided to keep, each with the reason. [waiting] holds the ones found
+# and not yet decided: the check passes with a warning for each, and
+# fails on any package named in neither table.
+
+[reviewed]
+
+[waiting]
+jinja2-ansible-filters = """\
+  GPL-3.0 (declared as GPL3), found Dec 6, 2026. Copier, which renders the \
+  project template, requires it. A development tool: no package here \
+  imports or ships it."""

@@ -1,0 +1,171 @@
+########################################################################
+#                                                                      #
+#                          docs/diagrams.toml                          #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-10-29
+# Last modified on:  2026-11-07
+#
+# The README diagrams as data. Redraw them with make diagrams; never
+# edit the SVGs by hand.
+#
+# Boxes are [left, top, width, height] in pixels; arrow points are [x, y].
+
+[[diagram]]
+file = "architecture.svg"
+width = 1000
+height = 720
+title = "utils at a glance"
+subtitle = "Tools collected over time; each project takes only what it needs."
+caption = "Grey arrows: depends on. Blue: how a tool reaches a project, pinned to one commit. Dashed boxes: who uses what."
+
+[[diagram.component]]
+box = [28, 150, 380, 70]
+name = "Any project"
+details = ["takes only the tools it needs"]
+
+[[diagram.component]]
+box = [592, 150, 380, 70]
+name = "This repository"
+details = ["on GitHub, never PyPI", "each release names one commit"]
+
+[[diagram.arrow]]
+points = [[592, 185], [410, 185]]
+label = "installed at one commit"
+at = [424, 176]
+accent = true
+
+[[diagram.zone]]
+box = [28, 270, 944, 160]
+title = "Runtime"
+rule = "imported by a project's code"
+
+[[diagram.component]]
+box = [48, 312, 208, 96]
+name = "settings"
+details = ["config.toml + .env", "typed, frozen", "secrets masked"]
+
+[[diagram.component]]
+box = [280, 312, 208, 96]
+name = "logs"
+details = ["JSON lines, request ids", "redaction, traces", "spans to Langfuse"]
+
+[[diagram.component]]
+box = [512, 312, 208, 96]
+name = "llm"
+details = ["one interface for", "model providers", "see its README"]
+
+[[diagram.component]]
+box = [744, 312, 208, 96]
+name = "evals"
+details = ["cases and metrics", "runner and reports", "a span per case"]
+
+[[diagram.arrow]]
+points = [[280, 360], [256, 360]]
+
+[[diagram.arrow]]
+points = [[512, 360], [488, 360]]
+
+[[diagram.arrow]]
+points = [[744, 360], [720, 360]]
+
+[[diagram.zone]]
+box = [28, 450, 300, 140]
+title = "Test data"
+rule = "when a test needs it"
+
+[[diagram.component]]
+box = [48, 488, 260, 86]
+name = "synthetic"
+details = ["made-up names, near duplicates", "PDFs that record page text"]
+
+[[diagram.zone]]
+box = [350, 450, 622, 140]
+title = "Developer tools"
+rule = "for any repository, never shipped to users"
+
+[[diagram.component]]
+box = [370, 488, 280, 86]
+name = "standards"
+details = ["kds-standards check", "headers, logger lines, layout, docs"]
+
+[[diagram.component]]
+box = [672, 488, 280, 86]
+name = "diagrams"
+details = ["these README diagrams", "drawn from docs/diagrams.toml"]
+
+[[diagram.arrow]]
+points = [[218, 220], [218, 266]]
+label = "imports"
+at = [226, 248]
+
+[[diagram.band]]
+box = [28, 610, 944, 86]
+title = "Foundation"
+lines = [
+  "One kds namespace across folders · kds.args under every tool · Python 3.12 · Apache 2.0",
+  "One code standard, enforced by kds-standards, ruff and mypy in pre-commit and CI",
+]
+
+[[diagram]]
+file = "flow.svg"
+width = 1000
+height = 560
+title = "How a project uses the workshop"
+subtitle = "Pick the tools, pin one commit, and every project runs, logs and is checked the same way."
+caption = "Steps in reading order. Blue: the step that brings the tools in."
+
+[[diagram.component]]
+box = [28, 160, 272, 80]
+name = "1. Pick the tools"
+details = ["only what the project needs", "each tool is its own package"]
+
+[[diagram.component]]
+box = [364, 160, 272, 80]
+name = "2. Pin one commit"
+details = ["from git at one commit, not PyPI", "locked with hashes"]
+
+[[diagram.component]]
+box = [700, 160, 272, 80]
+name = "3. Configure"
+details = ["config.toml, then .env secrets", "validated once, then frozen"]
+
+[[diagram.component]]
+box = [28, 300, 272, 80]
+name = "4. Use the tools"
+details = ["in the project's own code", "each tool's README says how"]
+
+[[diagram.component]]
+box = [364, 300, 272, 80]
+name = "5. Log every event"
+details = ["one JSON line, one request id", "personal data redacted"]
+
+[[diagram.component]]
+box = [700, 300, 272, 80]
+name = "6. Test and check"
+details = ["offline stand-ins, seeded data", "kds-standards on every commit"]
+
+[[diagram.arrow]]
+points = [[300, 200], [364, 200]]
+accent = true
+
+[[diagram.arrow]]
+points = [[636, 200], [700, 200]]
+
+[[diagram.arrow]]
+points = [[836, 240], [836, 270], [164, 270], [164, 300]]
+
+[[diagram.arrow]]
+points = [[300, 340], [364, 340]]
+
+[[diagram.arrow]]
+points = [[636, 340], [700, 340]]
+
+[[diagram.band]]
+box = [28, 440, 944, 80]
+title = "Every project gets"
+lines = [
+  "the same settings and logs, so runs compare across projects",
+  "one code standard and the same README diagrams, in every repository",
+]
