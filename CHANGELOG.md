@@ -29,6 +29,10 @@ Nothing a project installs from here changes, so there is no new commit to pin.
   to 13.0.0, the newest (CVE-2026-137940): `ImageMath`'s integer divide or modulo of INT32_MIN by -1
   crashes the process. Only `ImageMath` reaches that code, and no package locked here imports it. The
   Makefile gains an `AUDIT_IGNORES` list with this one id and the reason beside it.
+- **Dependabot updates the lock with uv.** Its `pip` updater resolves for Python 3.15, which dlt does
+  not support yet, so every update of a Python package here has failed since the snapshot, the
+  security update of pypdf among them. The `uv` updater, which the other projects use, recompiles the
+  lock for the Python its first lines name, 3.12, and reads what `pyproject.toml` leaves out.
 
 ## v0.8.5, Dec 6, 2026
 
