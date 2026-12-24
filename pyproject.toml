@@ -5,12 +5,18 @@
 ########################################################################
 # Author:            Kevin Street
 # Created on:        2026-10-14
-# Last modified on:  2026-11-09
+# Last modified on:  2026-12-24
 #
 # Repository-wide tool settings: ruff, mypy and pytest, set to one code
 # standard across every package.
 #
 # Each package folder has its own installable pyproject.toml; these settings apply to all.
+
+[tool.uv]
+# orjson 3.13.0, the newest, has four open advisories and no release that mends them (PYSEC-2026-4403
+# to 4406). Only dlt asks for it, and dlt runs on simplejson without it, so it stays out of the lock.
+# Take this line out when a mended release is out.
+exclude-dependencies = ["orjson"]
 
 [tool.ruff]
 line-length = 99

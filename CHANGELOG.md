@@ -15,6 +15,17 @@ installed from here: pin the snapshot's own commit, named below.
 
 Pin: `09047eb2fbe69745b66d4c87968a8f67a2a60fa9`
 
+## Unreleased
+
+Nothing a project installs from here changes, so there is no new commit to pin.
+
+- **The toolkit's own lock:** orjson stays out of `requirements-dev.txt` until it has a mended
+  release, as in eeoc-charge-intake and ai-operations. Four advisories against 3.13.0, the newest,
+  have no fix (PYSEC-2026-4403 to 4406). Only dlt asks for it, and dlt runs on simplejson when it is
+  not installed, so `pyproject.toml` excludes it, and CI installs the lock with `--no-deps`, or pip
+  would go and get it. pypdf moves from 6.21.4 to 7.4.0, past an advisory fixed in 7.2.0
+  (CVE-2026-150312). No other locked package moves.
+
 ## v0.8.5, Dec 6, 2026
 
 Pin: `2377aec758c7995a8affabbd64575d6265d4dba8`
