@@ -25,6 +25,10 @@ Nothing a project installs from here changes, so there is no new commit to pin.
   not installed, so `pyproject.toml` excludes it, and CI installs the lock with `--no-deps`, or pip
   would go and get it. pypdf moves from 6.21.4 to 7.4.0, past an advisory fixed in 7.2.0
   (CVE-2026-150312). No other locked package moves.
+- **The audit ignores one Pillow advisory until a mended release is out.** It names every Pillow up
+  to 13.0.0, the newest (CVE-2026-137940): `ImageMath`'s integer divide or modulo of INT32_MIN by -1
+  crashes the process. Only `ImageMath` reaches that code, and no package locked here imports it. The
+  Makefile gains an `AUDIT_IGNORES` list with this one id and the reason beside it.
 
 ## v0.8.5, Dec 6, 2026
 
