@@ -3,12 +3,14 @@
 ########################################################################
 #  Author:            Kevin Street                                     #
 #  Created on:        2026-10-29                                       #
-#  Last modified on:  2026-11-05                                       #
+#  Last modified on:  2026-12-24                                       #
 #  Purpose:           Every direct dependency of the packages and the  #
 #                     dev tools; compiled to a hashed lockfile.        #
 ########################################################################
 # Compile with: uv pip compile requirements-dev.in --generate-hashes
-#   --python-version 3.12 -o requirements-dev.txt
+#   --python-version 3.12 --no-strip-extras -o requirements-dev.txt
+# The extras stay in the lockfile because Dependabot looks each package
+# up there by the name it has here, dlt[duckdb], extras included.
 pydantic>=2.8
 pydantic-settings>=2.4
 anthropic>=2.4.0

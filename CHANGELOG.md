@@ -24,7 +24,9 @@ Nothing a project installs from here changes, so there is no new commit to pin.
   have no fix (PYSEC-2026-4403 to 4406). Only dlt asks for it, and dlt runs on simplejson when it is
   not installed, so `pyproject.toml` excludes it, and CI installs the lock with `--no-deps`, or pip
   would go and get it. pypdf moves from 6.21.4 to 7.4.0, past an advisory fixed in 7.2.0
-  (CVE-2026-150312). No other locked package moves.
+  (CVE-2026-150312). The rest moves to the newest releases that were a week old on Dec 23, among
+  them mypy 2.5.0, ruff 0.17.7, dlt 1.33.0 and DuckDB 2.0.1. The tests, strict types, the audit and
+  the licence list pass on them with no change to the code.
 - **The audit ignores one Pillow advisory until a mended release is out.** It names every Pillow up
   to 13.0.0, the newest (CVE-2026-137940): `ImageMath`'s integer divide or modulo of INT32_MIN by -1
   crashes the process. Only `ImageMath` reaches that code, and no package locked here imports it. The
@@ -32,7 +34,9 @@ Nothing a project installs from here changes, so there is no new commit to pin.
 - **Dependabot updates the lock with uv.** Its `pip` updater resolves for Python 3.15, which dlt does
   not support yet, so every update of a Python package here has failed since the snapshot, the
   security update of pypdf among them. The `uv` updater, which the other projects use, recompiles the
-  lock for the Python its first lines name, 3.12, and reads what `pyproject.toml` leaves out.
+  lock for the Python its first lines name, 3.12, and reads what `pyproject.toml` leaves out. The
+  lock now keeps the extras a package is asked for with, `dlt[duckdb]`: on its first run the updater
+  did not find that one's locked version and dropped the whole week's update.
 - **CodeQL reads the workflows and the actions other projects take from here,** where it read the
   Python alone.
 
