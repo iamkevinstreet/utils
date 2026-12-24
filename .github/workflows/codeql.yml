@@ -5,10 +5,10 @@
 ########################################################################
 # Author:            Kevin Street
 # Created on:        2026-10-29
-# Last modified on:  2026-12-06
+# Last modified on:  2026-12-24
 #
-# CodeQL code scanning of the Python on every push, pull request and
-# week.
+# CodeQL code scanning of the Python, the workflows and the actions
+# other projects take from here on every push, pull request and week.
 #
 # The scan is a security control, so it is not held to the permitted
 # hours.
@@ -33,12 +33,16 @@ jobs:
     permissions:
       contents: read
       security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, actions]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4
         with:
-          languages: python
+          languages: ${{ matrix.language }}
           queries: security-and-quality
       - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea  # v4.39.4

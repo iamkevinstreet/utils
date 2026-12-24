@@ -33,6 +33,8 @@ Nothing a project installs from here changes, so there is no new commit to pin.
   not support yet, so every update of a Python package here has failed since the snapshot, the
   security update of pypdf among them. The `uv` updater, which the other projects use, recompiles the
   lock for the Python its first lines name, 3.12, and reads what `pyproject.toml` leaves out.
+- **CodeQL reads the workflows and the actions other projects take from here,** where it read the
+  Python alone.
 
 ## v0.8.5, Dec 6, 2026
 
