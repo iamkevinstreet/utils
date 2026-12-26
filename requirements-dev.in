@@ -13,20 +13,20 @@
 # up there by the name it has here, dlt[duckdb], extras included.
 pydantic>=2.8
 pydantic-settings>=2.4
-anthropic>=2.4.0
-openai>=1.50
+anthropic>=2.25.0
+openai>=3.76.1
 httpx>=0.27
-opentelemetry-api>=1.45
+opentelemetry-api>=1.46.2
 opentelemetry-sdk>=1.45
-opentelemetry-exporter-otlp-proto-http>=1.45
-reportlab>=4.2
-pypdf>=5.0
+opentelemetry-exporter-otlp-proto-http>=1.46.2
+reportlab>=5.2.0
+pypdf>=7.4.2
 pytest>=8.3
-ruff>=0.17
+ruff>=0.17.8
 mypy>=1.13
 types-reportlab
 pip-audit>=2.7
 # kds-pipelines: dlt, and DuckDB for its load test
-dlt[duckdb]>=1.32,<2
+dlt[duckdb]>=1.34.0,<2
 # The project template's render test
-copier>=9.4
+copier>=9.19.2
