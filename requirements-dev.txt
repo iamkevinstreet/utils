@@ -274,9 +274,9 @@ colorama==0.4.6 \
     --hash=sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44 \
     --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
     # via copier
-copier==9.19.2 \
-    --hash=sha256:01bbcf6eacd7c9bf364ca45190fd5e1364ee55854de6ddfe60c92464f4e100d9 \
-    --hash=sha256:deaee7dd8f7cf0919d29bfefbedab4aeae2ab5bd301e4887e5b3410862555a34
+copier==9.19.3 \
+    --hash=sha256:1d2135e282ff493f1ab6a65367adba7bede5afc66ed29481e81b30b5d5e534b9 \
+    --hash=sha256:f13960f01b31e17b9d0205a930e6808dbdddea1b545a38033da3b8f8a7e68e3d
     # via -r requirements-dev.in
 croniter==8.0.0 \
     --hash=sha256:ab1609fab7e4f2f79c20d0ec1c4cd498d757171fd0408901b1ee4e5839073cb7 \
@@ -1886,9 +1886,9 @@ truststore==0.10.5 \
     # via
     #   httpcore2
     #   httpx2
-types-reportlab==5.1.3.20261221 \
-    --hash=sha256:541214de17ed5bd00b788dabce01471a56a4b73b5aff3c6c898f1c42509db149 \
-    --hash=sha256:a5b92fc861dfa3968c12568d6d7e510b1a8970d0f8f0216db5db94227bb737aa
+types-reportlab==5.1.3.20261229 \
+    --hash=sha256:097d46d8e2e98121e6a45a9bd35f3b8f19c6e5ec51135e982c77ece450986e87 \
+    --hash=sha256:ffcce01bfd54d5cb0e757493a01f6de499dc898b7ec57eb83692a2bdc981afca
     # via -r requirements-dev.in
 typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
